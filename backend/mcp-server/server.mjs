@@ -15,6 +15,11 @@ import { buildMcpServer } from "./tools.mjs";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const PORT = Number(process.env.PORT || process.env.MCP_PORT || 5001);
+if (!Number.isInteger(PORT) || PORT <= 0) {
+    throw new Error("Invalid MCP server port configuration");
+}
+
 // Load the existing backend .env file.
 dotenv.config({
   path: path.resolve(__dirname, "../.env"),
