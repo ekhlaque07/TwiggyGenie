@@ -1,0 +1,399 @@
+
+/* =========================================
+   AI FOOD ASSISTANT - MAIN WORKSPACE
+========================================= */
+
+.chat-workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  width: 100%;
+  height: calc(100vh - var(--topbar-height, 0px) - 78px);
+  height: calc(100dvh - var(--topbar-height, 0px) - 78px);
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: var(--color-background, #f7f8fa);
+}
+
+.chat-workspace-main {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Hide the old history sidebar inside ChatContent.
+   Keep it in the DOM because ConversationHistory
+   uses its hidden controls programmatically. */
+
+.chat-workspace-main .chat-page > .chat-history {
+  display: none !important;
+}
+
+/* Main chat content */
+
+.chat-workspace-main .chat-page {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chat-workspace-main .chat-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* =========================================
+   MOBILE HISTORY CONTROLS - HIDDEN ON DESKTOP
+========================================= */
+
+.chat-mobile-history-toggle,
+.chat-history-backdrop,
+.chat-history-close {
+  display: none;
+}
+
+/* =========================================
+   TABLET AND SMALL SCREEN
+   Breakpoint: 1000px
+========================================= */
+
+@media (max-width: 1000px) {
+
+  /* -----------------------------------------
+     Prevent scrolling of the AI Assistant
+     without affecting other application pages
+  ----------------------------------------- */
+
+  .chat-workspace {
+    display: block;
+    position: relative;
+    width: 100%;
+
+    height: calc(100vh - var(--topbar-height, 0px) - 78px);
+    height: calc(100dvh - var(--topbar-height, 0px) - 78px);
+
+    min-height: 0;
+    max-height: calc(100dvh - var(--topbar-height, 0px) - 78px);
+
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .chat-workspace-main {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .chat-workspace-main .chat-page {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .chat-workspace-main .chat-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* -----------------------------------------
+     Only the conversation area can scroll
+  ----------------------------------------- */
+
+  .chat-workspace-main .chat-message-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chat-workspace-main .chat-composer {
+    flex-shrink: 0;
+  }
+
+  /* -----------------------------------------
+     Conversation History Drawer
+  ----------------------------------------- */
+
+  .conversation-history-panel {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+
+    width: min(320px, 86vw) !important;
+    min-width: 0 !important;
+    max-width: 86vw;
+
+    height: 100dvh !important;
+    max-height: 100dvh;
+
+    z-index: 1200;
+
+    transform: translateX(-105%);
+    transition: transform 0.28s ease;
+
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .chat-workspace-history-open .conversation-history-panel {
+    transform: translateX(0);
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.16);
+  }
+
+  /* -----------------------------------------
+     Drawer Backdrop
+  ----------------------------------------- */
+
+  .chat-history-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    z-index: 1100;
+    cursor: pointer;
+  }
+
+  /* -----------------------------------------
+     Drawer Close Button
+  ----------------------------------------- */
+
+  .chat-history-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: fixed;
+    top: 14px;
+    left: min(326px, calc(86vw + 6px));
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    color: #ffffff;
+    background: rgba(20, 20, 20, 0.72);
+
+    z-index: 1300;
+    cursor: pointer;
+
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .chat-history-close:hover {
+    background: rgba(20, 20, 20, 0.9);
+    transform: scale(1.05);
+  }
+
+  /* -----------------------------------------
+     Bottom History Button
+  ----------------------------------------- */
+
+  .chat-mobile-history-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+
+    min-height: 44px;
+    padding: 0 16px;
+
+    border: none;
+    border-radius: 24px;
+
+    color: #ffffff;
+    background: var(--color-primary, #16a34a);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+
+    z-index: 1000;
+    cursor: pointer;
+
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .chat-mobile-history-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  }
+
+  .chat-mobile-history-toggle:active {
+    transform: scale(0.96);
+  }
+
+  /* Keep the button from covering the latest message */
+
+  .chat-workspace-main .chat-messages,
+  .chat-workspace-main .chat-center-state {
+    padding-bottom: 72px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+   Breakpoint: 600px
+========================================= */
+
+@media (max-width: 600px) {
+
+  .chat-workspace {
+    height: calc(100vh - var(--topbar-height, 0px) - 78px);
+    height: calc(100dvh - var(--topbar-height, 0px) - 78px);
+  }
+
+  .chat-mobile-history-toggle {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    min-height: 42px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  .chat-history-close {
+    top: 12px;
+  }
+}
+
+/* =========================================
+   SHORT SCREEN HEIGHT
+========================================= */
+
+@media (max-width: 1000px) and (max-height: 732px) {
+
+  .chat-workspace-main .chat-header {
+    flex-shrink: 0;
+    min-height: 52px;
+  }
+
+  .chat-workspace-main .chat-message-area {
+    min-height: 0;
+  }
+
+  .chat-workspace-main .chat-composer {
+    flex-shrink: 0;
+  }
+
+  .chat-workspace-main .chat-welcome {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .chat-mobile-history-toggle {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .conversation-history-panel,
+  .chat-mobile-history-toggle,
+  .chat-history-close {
+    transition: none !important;
+  }
+}
+
+
+
+
+/* =========================================
+   FINAL FIX: AI FOOD ASSISTANT PAGE SCROLL
+   Only applies to the Chat page
+========================================= */
+
+@media (max-width: 1000px) {
+
+  /* Lock the chat workspace to its available height */
+  .chat-workspace {
+    position: relative;
+    box-sizing: border-box;
+    height: calc(100dvh - var(--topbar-height, 0px) - 78px);
+    min-height: 0 !important;
+    max-height: calc(100dvh - var(--topbar-height, 0px) - 78px);
+    overflow: hidden !important;
+  }
+
+  /* Prevent children from expanding the workspace */
+  .chat-workspace,
+  .chat-workspace * {
+    box-sizing: border-box;
+  }
+
+  .chat-workspace-main,
+  .chat-workspace-main .chat-page,
+  .chat-workspace-main .chat-main {
+    min-height: 0 !important;
+    max-height: 100%;
+    overflow: hidden !important;
+  }
+
+  /* Keep message scrolling internal */
+  .chat-workspace-main .chat-message-area {
+    flex: 1 1 0;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Composer must not increase page height */
+  .chat-workspace-main .chat-composer {
+    flex: 0 0 auto;
+  }
+
+  /* Prevent the chat page itself from scrolling */
+  .chat-workspace-main .chat-page {
+    height: 100%;
+    width: 100%;
+  }
+}

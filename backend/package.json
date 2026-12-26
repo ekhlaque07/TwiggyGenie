@@ -2,22 +2,43 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "directories": {
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "jest --runInBand",
+    "test:auth": "jest tests/auth.test.js --runInBand",
+    "test:api": "jest tests/restaurant.test.js tests/dish.test.js --runInBand",
+    "mcp": "node mcp-server/server.mjs",
+    "mcp:test": "node mcp-server/test-client.mjs",
+    "mcp:test:orders": "node mcp-server/order-workflow-test.mjs",
+    "mcp:test:security": "node mcp-server/security-test.mjs",
+    "test:gemini": "node scripts/test-gemini.mjs",
+    "mcp:test:bridge": "node scripts/test-mcp-bridge.mjs",
+    "test:ai-agent": "node scripts/test-ai-agent.mjs",
+    "test:ai-order-preparation": "node scripts/test-ai-order-preparation.mjs",
+    "test:ai-order-confirmation": "node scripts/test-ai-order-confirmation.mjs",
+    "evaluate:ai": "node scripts/evaluate-ai-intents.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/express": "^2.0.3",
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.6",
@@ -26,6 +47,7 @@
   },
   "devDependencies": {
     "jest": "^30.5.2",
+    "mongodb-memory-server": "^12.1.0",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.2"
   }

@@ -1,0 +1,596 @@
+
+/* =========================================
+   CONVERSATION HISTORY PANEL
+========================================= */
+
+.conversation-history-panel {
+  display: flex;
+  flex: 0 0 280px;
+  flex-direction: column;
+
+  width: 280px;
+  min-width: 0;
+  max-width: 280px;
+
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+
+  border-right: 1px solid var(--color-border);
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.conversation-history-heading {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 21px 17px 17px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.conversation-history-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.conversation-history-eyebrow {
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  line-height: 1.4;
+}
+
+.conversation-history-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  line-height: 1.35;
+}
+
+/* =========================================
+   HEADER NEW CONVERSATION ICON
+========================================= */
+
+.conversation-history-new-icon {
+  display: inline-flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  background: var(--color-background);
+  color: var(--color-primary);
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.conversation-history-new-icon:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  transform: translateY(-1px);
+}
+
+.conversation-history-new-icon:active {
+  transform: scale(0.96);
+}
+
+/* =========================================
+   NEW CONVERSATION BUTTON
+========================================= */
+
+.conversation-history-new-button {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: calc(100% - 32px);
+  min-height: 44px;
+
+  margin: 15px 16px;
+  padding: 10px 13px;
+
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+
+  background: var(--color-primary);
+  color: #fff;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  box-sizing: border-box;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.conversation-history-new-button:hover {
+  background: var(--color-primary-dark, var(--color-primary));
+  box-shadow: var(--shadow-sm);
+}
+
+.conversation-history-new-button:active {
+  transform: scale(0.98);
+}
+
+.conversation-history-new-button svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.conversation-history-error {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 8px;
+
+  margin: 0 12px 12px;
+  padding: 10px;
+
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 9px;
+
+  background: rgba(220, 38, 38, 0.07);
+  color: #dc2626;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.conversation-history-error > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.conversation-history-error button {
+  display: inline-flex;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+
+  width: 22px;
+  height: 22px;
+  padding: 0;
+
+  border: none;
+  border-radius: 6px;
+
+  background: transparent;
+  color: inherit;
+
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.conversation-history-error button:hover {
+  background: rgba(220, 38, 38, 0.1);
+}
+
+/* =========================================
+   CONVERSATION LIST
+========================================= */
+
+.conversation-history-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 7px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 4px 10px 14px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+
+  box-sizing: border-box;
+}
+
+.conversation-history-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.conversation-history-list::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: var(--color-border);
+}
+
+.conversation-history-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================================
+   CONVERSATION ITEM
+========================================= */
+
+.conversation-history-item {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 5px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  background: transparent;
+
+  box-sizing: border-box;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.conversation-history-item:hover {
+  border-color: var(--color-border);
+  background: var(--color-background);
+}
+
+.conversation-history-item-active {
+  border-color: var(--color-primary);
+  background: var(--color-background);
+}
+
+/* =========================================
+   OPEN CONVERSATION BUTTON
+========================================= */
+
+.conversation-history-open {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 9px;
+
+  width: 0;
+  min-width: 0;
+  min-height: 52px;
+
+  padding: 8px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--color-text);
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.conversation-history-open > svg {
+  flex: 0 0 17px;
+  color: var(--color-text-secondary);
+}
+
+.conversation-history-item-active .conversation-history-open > svg {
+  color: var(--color-primary);
+}
+
+.conversation-history-open:hover {
+  background: transparent;
+}
+
+/* =========================================
+   CONVERSATION TEXT
+========================================= */
+
+.conversation-history-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.conversation-history-copy strong {
+  display: block;
+
+  width: 100%;
+  overflow: hidden;
+
+  color: var(--color-text);
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-history-copy small {
+  display: block;
+
+  width: 100%;
+  overflow: hidden;
+
+  color: var(--color-text-secondary);
+
+  font-size: 10px;
+  line-height: 1.45;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-history-copy time {
+  display: block;
+
+  color: var(--color-text-secondary);
+
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+.conversation-history-delete {
+  display: inline-flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--color-text-secondary);
+
+  cursor: pointer;
+
+  opacity: 0;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.conversation-history-item:hover .conversation-history-delete,
+.conversation-history-item:focus-within .conversation-history-delete {
+  opacity: 1;
+}
+
+.conversation-history-delete:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
+.conversation-history-delete:disabled {
+  opacity: 1;
+  cursor: wait;
+}
+
+/* =========================================
+   LOADING / EMPTY STATE
+========================================= */
+
+.conversation-history-state {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 150px;
+
+  padding: 25px 17px;
+
+  color: var(--color-text-secondary);
+
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.conversation-history-state > svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.conversation-history-state strong {
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.conversation-history-state span {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.conversation-history-spinner {
+  flex-shrink: 0;
+  animation: conversation-history-spin 0.85s linear infinite;
+}
+
+@keyframes conversation-history-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.conversation-history-footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 53px;
+
+  padding: 12px 16px;
+
+  border-top: 1px solid var(--color-border);
+
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+
+  font-size: 11px;
+
+  box-sizing: border-box;
+}
+
+.conversation-history-footer > svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.conversation-history-footer > span {
+  flex: 1;
+}
+
+.conversation-history-footer strong {
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* =========================================
+   FOCUS STATES
+========================================= */
+
+.conversation-history-panel button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none), (pointer: coarse) {
+  .conversation-history-delete {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .conversation-history-panel {
+    flex: 0 0 auto;
+
+    width: min(320px, 86vw);
+    min-width: 0;
+    max-width: 86vw;
+
+    height: 100dvh;
+    max-height: 100dvh;
+
+    border-right: 1px solid var(--color-border);
+  }
+
+  .conversation-history-heading {
+    padding-top: calc(20px + env(safe-area-inset-top));
+  }
+
+  .conversation-history-delete {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .conversation-history-heading {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .conversation-history-list {
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  .conversation-history-footer {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-history-panel *,
+  .conversation-history-panel *::before,
+  .conversation-history-panel *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
