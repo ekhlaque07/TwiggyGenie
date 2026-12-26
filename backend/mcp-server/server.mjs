@@ -1,3 +1,4 @@
+
 import dotenv from "dotenv";
 import path from "node:path";
 import dns from "node:dns";
@@ -28,6 +29,14 @@ dotenv.config({
 // Match the DNS configuration in the existing backend.
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
+// Render supplies PORT automatically.
+const PORT = Number(process.env.PORT || process.env.MCP_PORT || 5001);
+
+if (!Number.isInteger(PORT) || PORT <= 0) {
+  throw new Error("Invalid MCP server port configuration");
+}
+
+// Configure the public Render host.
 const app = createMcpExpressApp({
   host: "0.0.0.0",
   allowedHosts: process.env.MCP_ALLOWED_HOSTS
@@ -38,11 +47,11 @@ const app = createMcpExpressApp({
 const startMcpServer = async () => {
   try {
     if (!process.env.MONGODB_URI) {
-      throw new Error("MONGODB_URI is missing from .env");
+      throw new Error("MONGODB_URI is missing");
     }
 
     if (!process.env.JWT_SECRET) {
-      throw new Error("JWT_SECRET is missing from .env");
+      throw new Error("JWT_SECRET is missing");
     }
 
     await mongoose.connect(process.env.MONGODB_URI, {
@@ -53,11 +62,6 @@ const startMcpServer = async () => {
 
     // A fresh MCP server instance is created for each request.
     const handler = createMcpHandler(buildMcpServer);
-
-    // Host validation is enabled for localhost.
-    const app = createMcpExpressApp({
-      host: "127.0.0.1",
-    });
 
     const nodeHandler = toNodeHandler(handler);
 
@@ -90,6 +94,7 @@ const startMcpServer = async () => {
 
     process.on("SIGINT", () => shutdown("SIGINT"));
     process.on("SIGTERM", () => shutdown("SIGTERM"));
+
   } catch (error) {
     console.error("MCP server startup failed:", error.message);
     process.exit(1);
