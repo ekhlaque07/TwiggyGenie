@@ -524,29 +524,36 @@ const getUserOrders = async (userId, query = {}) => {
   };
 };
 
+
 const getOrderById = async (orderId, userId) => {
   if (!mongoose.Types.ObjectId.isValid(userId)) {
     throw createServiceError("Invalid user.", 401);
   }
 
-  if (!mongoose.Types.ObjectId.isValid(orderId)) {
+  if (!orderId || typeof orderId !== "string") {
     throw createServiceError("Invalid order ID.", 400);
   }
 
+  const conditions = [
+    { orderNumber: orderId.trim() }
+  ];
+
+  if (mongoose.Types.ObjectId.isValid(orderId)) {
+    conditions.push({ _id: orderId });
+  }
+
   const order = await Order.findOne({
-    _id: orderId,
-    user: userId
+    user: userId,
+    $or: conditions
   });
 
   if (!order) {
-    throw createServiceError(
-      "Order not found.",
-      404
-    );
+    throw createServiceError("Order not found.", 404);
   }
 
   return order;
 };
+
 
 const cancelOrder = async (orderId, userId) => {
   const order = await getOrderById(
