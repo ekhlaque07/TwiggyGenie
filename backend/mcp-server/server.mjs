@@ -1,4 +1,3 @@
-
 import dotenv from "dotenv";
 import path from "node:path";
 import dns from "node:dns";
@@ -68,6 +67,14 @@ const startMcpServer = async () => {
       });
     });
 
+    app.get("/", (req, res) => {
+      res.status(200).json({
+        success: true,
+        message: "Welcome to Twiggy Genie Commerce API",
+        health: "/api/health",
+      });
+    });
+
     // All MCP requests require a valid customer JWT.
     app.all("/mcp", authenticateMcpRequest, (req, res) => {
       void nodeHandler(req, res, req.body);
@@ -89,7 +96,6 @@ const startMcpServer = async () => {
 
     process.on("SIGINT", () => shutdown("SIGINT"));
     process.on("SIGTERM", () => shutdown("SIGTERM"));
-
   } catch (error) {
     console.error("MCP server startup failed:", error.message);
     process.exit(1);
