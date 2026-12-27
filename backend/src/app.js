@@ -1,4 +1,5 @@
 const express = require("express");
+
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
@@ -17,6 +18,7 @@ const cartRoutes = require("./routes/cartRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(helmet());
 

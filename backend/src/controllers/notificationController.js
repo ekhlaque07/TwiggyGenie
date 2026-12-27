@@ -125,7 +125,7 @@ const markNotificationRead = async (req, res, next) => {
         user: req.user.id,
       },
       { $set: { isRead: true } },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     if (!notification) {

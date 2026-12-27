@@ -46,7 +46,7 @@ const processOrderTransitions = async () => {
                 {
                     $set: { status: nextStatus }
                 },
-                { new: true }
+                { returnDocument: "after" }
             ).select("orderNumber status");
 
             if (updated) {
